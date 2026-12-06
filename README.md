@@ -3,9 +3,9 @@
 The static site at https://lud.frob.dev/ that lets Android verify the Lûd app's sign-in callback
 as an App Link. It is public so Google's Digital Asset Links service can fetch it.
 
-- `site/.well-known/assetlinks.json`: grants `app.frob.lud` the links on this host. Its
+- `.well-known/assetlinks.json`: grants `app.frob.lud` the links on this host. Its
   `sha256_cert_fingerprints` must list the certificate every installed build is signed with.
-- `site/app/callback/index.html`: the page the browser shows when the app did not take the
+- `app/callback/index.html`: the page the browser shows when the app did not take the
   callback `https://lud.frob.dev/app/callback/`, e.g. because it isn't installed or the link isn't
   verified.
 
@@ -16,9 +16,9 @@ path (`SignInCallbackActivity` in `app/src/main/AndroidManifest.xml`, `REDIRECT_
 
 ## Deploying
 
-A push to `main` deploys `site/` with GitHub Actions (no Jekyll, so `.well-known` is kept). The
-custom domain `lud.frob.dev` is set in the repo's Pages settings, with a DNS `CNAME` to
-`warpr.github.io`.
+GitHub Pages serves the repo root of `main` as-is ("Deploy from a branch", `/ (root)`). `.nojekyll`
+turns off Jekyll, which would otherwise leave out `.well-known`. `CNAME` sets the custom domain
+`lud.frob.dev`, which has a DNS `CNAME` to `warpr.github.io`.
 
 ## Checking
 
