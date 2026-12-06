@@ -1,0 +1,12 @@
+[
+    {
+        "relation": ["delegate_permission/common.handle_all_urls"],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "app.frob.lud",
+            "sha256_cert_fingerprints": [
+                "29:B9:2F:E4:2F:E3:4C:34:56:89:83:33:C7:07:E8:EF:63:64:E3:7A:B8:E8:83:5D:94:30:57:1F:4E:07:71:A3"
+            ]
+        }
+    }
+]
